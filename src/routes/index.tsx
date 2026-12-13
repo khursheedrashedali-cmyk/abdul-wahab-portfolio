@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Gauge, Hand, Mail, Smartphone, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Hand, Mail } from "lucide-react";
 import { BrandName } from "@/components/brand-name";
 import { LogoOrbit } from "@/components/logo-orbit";
 import { ProjectShowcase } from "@/components/project-showcase";
@@ -28,46 +28,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const services = [
-  {
-    Icon: Code2,
-    title: "Website development",
-    text: "Clean, modern websites built from scratch and tailored to your brand.",
-  },
-  {
-    Icon: Smartphone,
-    title: "Mobile-first layouts",
-    text: "Every page looks and feels just as polished on a phone as on a desktop.",
-  },
-  {
-    Icon: Sparkles,
-    title: "Smooth animation",
-    text: "Subtle motion that makes a site feel alive without slowing it down.",
-  },
-  {
-    Icon: Gauge,
-    title: "Speed & quality",
-    text: "Fast loading pages with tidy code that is easy to grow later.",
-  },
-];
-
-const values = ["Clean design", "Fast pages", "Mobile first", "Smooth motion", "Tidy code", "Built with care"];
-
-const steps = [
-  {
-    title: "Understand",
-    text: "I start by listening, so I know what the website is for and who will use it.",
-  },
-  {
-    title: "Design",
-    text: "I shape a clean, simple layout that looks right on a phone first, then on big screens.",
-  },
-  {
-    title: "Build",
-    text: "I turn the design into a fast, smooth website and polish every small detail.",
-  },
-];
 
 function Index() {
   return (
@@ -166,7 +126,7 @@ function Index() {
           </div>
 
           <a
-            href="#approach"
+            href="#about"
             aria-label="Scroll down"
             className="animate-rise group mt-14 hidden flex-col items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-300 hover:text-primary-deep lg:flex"
             style={{ animationDelay: "1.9s" }}
@@ -176,50 +136,6 @@ function Index() {
               <span className="animate-scroll-dot bg-sky-gradient h-1.5 w-1 rounded-full" />
             </span>
           </a>
-        </section>
-
-        {/* How I work */}
-        <section id="approach" className="scroll-mt-28 py-16 sm:py-24">
-          <div aria-hidden="true" className="fade-x-mask overflow-hidden border-y border-border py-5 sm:py-6">
-            <div className="animate-marquee flex w-max">
-              {[0, 1].map((copy) => (
-                <ul key={copy} className="flex shrink-0 items-center">
-                  {values.map((word) => (
-                    <li key={word} className="flex items-center whitespace-nowrap font-display text-xl font-bold tracking-tight text-foreground sm:text-3xl">
-                      <span className="px-5 sm:px-8">{word}</span>
-                      <Sparkles className="size-4 text-primary sm:size-5" />
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-
-          <div className="mx-auto mt-16 max-w-6xl px-5 sm:mt-20">
-            <Reveal className="flex flex-col items-center text-center">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">
-                How I work
-              </p>
-              <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">
-                <span className="text-ink-gradient">From a simple idea to a</span>{" "}
-                <span className="text-sky-gradient">finished website.</span>
-              </h2>
-            </Reveal>
-            <ol className="mt-12 grid divide-y divide-border sm:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
-              {steps.map((step, i) => (
-                <li key={step.title} className="group py-9 first:pt-0 last:pb-0 md:px-10 md:py-0 md:first:pl-0 md:last:pr-0">
-                  <Reveal delay={i * 140} className="flex flex-col items-center text-center md:items-start md:text-left">
-                    <span className="text-sky-gradient font-display text-6xl font-extrabold leading-none tracking-tight transition-transform duration-500 ease-out group-hover:-translate-y-1.5 sm:text-7xl">
-                      0{i + 1}
-                    </span>
-                    <span aria-hidden="true" className="bg-sky-gradient mt-5 h-0.5 w-10 rounded-full transition-all duration-500 ease-out group-hover:w-20" />
-                    <h3 className="mt-5 font-display text-xl font-bold sm:text-2xl">{step.title}</h3>
-                    <p className="mt-2 max-w-xs text-muted-foreground">{step.text}</p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-          </div>
         </section>
 
         {/* About */}
@@ -275,33 +191,6 @@ function Index() {
                 />
               </Link>
             </Reveal>
-          </div>
-        </section>
-
-        {/* Services */}
-        <section id="services" className="scroll-mt-28 px-5 py-20 sm:py-28">
-          <div className="mx-auto max-w-6xl">
-            <Reveal className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">
-                What I do
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
-                Everything a great website needs.
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {services.map(({ Icon, title: name, text }, i) => (
-                <Reveal key={name} delay={i * 100} className="h-full">
-                  <article className="group shadow-soft h-full rounded-3xl border border-border bg-card p-7 transition duration-300 hover:-translate-y-2 hover:shadow-sky">
-                    <span className="bg-sky-gradient grid size-12 place-items-center rounded-2xl text-primary-foreground transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
-                      <Icon className="size-6" />
-                    </span>
-                    <h3 className="mt-6 font-display text-lg font-bold">{name}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground">{text}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </section>
 
