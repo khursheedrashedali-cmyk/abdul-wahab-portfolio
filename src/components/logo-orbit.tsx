@@ -89,17 +89,16 @@ export function LogoOrbit() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  const hold = (value: boolean) => () => {
-    paused.current = value;
-  };
-
   return (
     <div
       className="@container relative mx-auto aspect-square w-72 sm:w-96 lg:w-[30rem]"
-      onPointerEnter={hold(true)}
-      onPointerLeave={hold(false)}
-      onFocus={hold(true)}
-      onBlur={hold(false)}
+      // Keyboard focus only: a clicked badge keeps focus after its link opens, which would leave the ring frozen.
+      onFocus={(e) => {
+        paused.current = e.target.matches(":focus-visible");
+      }}
+      onBlur={() => {
+        paused.current = false;
+      }}
     >
       <div aria-hidden="true" className="animate-orbit-glow absolute inset-[18%]">
         <div className="absolute left-0 top-[8%] size-[58%] rounded-full bg-primary-glow/60 blur-2xl sm:blur-3xl" />
