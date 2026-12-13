@@ -304,6 +304,38 @@ body {
     var(--gradient-sky) border-box;
   box-shadow: 0 14px 30px -20px color-mix(in oklab, var(--primary-deep) 55%, transparent);
 }
+/* Intro panel: page-coloured face inside a soft sky-gradient rim. */
+@utility intro-card {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(140deg, var(--primary-glow), var(--border) 45%, var(--primary) 100%) border-box;
+  box-shadow:
+    0 40px 80px -48px color-mix(in oklab, var(--primary-deep) 60%, transparent),
+    0 10px 30px -22px color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+/* The intro panel opens out from its top-left corner as it sharpens and settles. */
+@utility animate-card-in {
+  animation: card-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s both;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(46px) scale(0.94);
+    clip-path: inset(0 100% 100% 0 round 2rem);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+    clip-path: inset(-80px -80px -80px -80px round 2rem);
+  }
+}
 @utility animate-wave {
   transform-origin: 70% 80%;
   animation: wave 2.6s ease-in-out 1.4s infinite;
