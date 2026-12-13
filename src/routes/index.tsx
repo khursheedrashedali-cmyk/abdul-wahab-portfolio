@@ -106,9 +106,6 @@ function Index() {
                 </span>
               </h1>
               <div className="intro-card animate-card-in relative w-full max-w-xl overflow-hidden rounded-[2rem] px-5 py-8 min-[380px]:px-6 sm:px-10 sm:py-10">
-                <span aria-hidden="true" className="animate-float absolute -right-10 -top-10 size-36 rounded-full bg-primary-glow/50 blur-2xl" />
-                <span aria-hidden="true" className="animate-draw bg-sky-gradient absolute inset-x-10 top-0 h-[3px] origin-left rounded-full" style={{ animationDelay: "1.5s" }} />
-
                 <div className="relative flex flex-col items-center lg:items-start">
                   <p
                     className="animate-rise inline-flex items-center gap-2 rounded-full border border-border bg-background py-1.5 pl-2 pr-4 text-sm font-semibold text-muted-foreground"
@@ -151,19 +148,17 @@ function Index() {
                     style={{ animationDelay: "1.6s" }}
                   >
                     <div className="flex items-center gap-2 min-[380px]:gap-2.5">
-                      <a
-                        href="#contact"
-                        className="btn-outline group inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.82rem] font-semibold text-primary-deep min-[380px]:px-5 min-[380px]:text-sm transition duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep"
-                      >
+                      <a href="#contact" className="btn-quiet group inline-flex h-11 items-center gap-2.5 whitespace-nowrap rounded-full pl-4 pr-1.5 text-[0.82rem] font-semibold text-foreground transition duration-300 hover:-translate-y-0.5 hover:text-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep min-[380px]:pl-5 min-[380px]:text-sm">
                         Contact me
-                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <span className="grid size-8 place-items-center rounded-full border border-border text-primary-deep transition duration-300 group-hover:border-primary">
+                          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+                        </span>
                       </a>
-                      <a
-                        href="#work"
-                        className="group inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-background px-3.5 text-[0.82rem] font-semibold text-foreground min-[380px]:px-5 min-[380px]:text-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep"
-                      >
+                      <a href="#work" className="btn-quiet group inline-flex h-11 items-center gap-2.5 whitespace-nowrap rounded-full pl-4 pr-1.5 text-[0.82rem] font-semibold text-foreground transition duration-300 hover:-translate-y-0.5 hover:text-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep min-[380px]:pl-5 min-[380px]:text-sm">
                         See my work
-                        <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                        <span className="grid size-8 place-items-center rounded-full border border-border text-primary-deep transition duration-300 group-hover:border-primary">
+                          <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                        </span>
                       </a>
                     </div>
                     <p className="inline-flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold text-foreground">
