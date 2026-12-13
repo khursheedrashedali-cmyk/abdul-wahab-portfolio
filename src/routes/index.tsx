@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Gauge, Mail, Smartphone, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Gauge, Hand, Mail, Smartphone, Sparkles } from "lucide-react";
 import { BrandName } from "@/components/brand-name";
 import { LogoOrbit } from "@/components/logo-orbit";
 import { Reveal } from "@/components/reveal";
@@ -69,6 +69,8 @@ const projects = [
   },
 ];
 
+const introSkills = ["React", "TypeScript", "Tailwind CSS", "JavaScript", "Node.js"];
+
 function Index() {
   return (
     <div className="relative isolate min-h-screen overflow-x-clip bg-background text-foreground">
@@ -85,7 +87,7 @@ function Index() {
             </div>
 
             <div className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
-              <h1 className="mb-9 flex items-center justify-center gap-2 font-display text-5xl font-extrabold leading-none tracking-tight sm:gap-4 sm:text-7xl lg:mb-10 lg:justify-start lg:text-6xl xl:text-7xl">
+              <h1 className="mb-9 flex items-center justify-center gap-2 font-display text-[clamp(2.25rem,12.5vw,3rem)] font-extrabold leading-none tracking-tight sm:gap-4 sm:text-7xl lg:mb-10 lg:justify-start lg:text-6xl xl:text-7xl">
                 <span className="animate-rise" style={{ animationDelay: "0.1s" }}>
                   <span className="shine bg-sky-gradient shadow-sky inline-block -rotate-6 rounded-[0.3em] px-[0.4em] pb-[0.1em] pt-[0.22em] font-signature text-[0.95em] font-normal leading-[0.8] tracking-normal text-primary-foreground">
                     My
@@ -105,44 +107,100 @@ function Index() {
                   </svg>
                 </span>
               </h1>
-              <p className="animate-rise text-sm font-medium text-muted-foreground sm:text-base" style={{ animationDelay: "0.7s" }}>
+              <p
+                className="animate-rise shadow-soft inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pl-2 pr-4 text-sm font-semibold text-muted-foreground sm:text-base"
+                style={{ animationDelay: "0.7s" }}
+              >
+                <span className="bg-sky-gradient grid size-7 place-items-center rounded-full text-primary-foreground">
+                  <Hand aria-hidden="true" className="animate-wave size-4" />
+                </span>
                 Hello, I'm
               </p>
-              <p className="animate-rise mt-1 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-4xl" style={{ animationDelay: "0.8s" }}>
-                {profile.signature} {profile.firstName} {profile.lastName}
+              <p
+                className="animate-rise mt-4 font-display text-[clamp(1.5rem,8.4vw,2.75rem)] whitespace-nowrap font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[2.75rem] xl:text-5xl"
+                style={{ animationDelay: "0.8s" }}
+              >
+                <span className="text-ink-gradient">{profile.signature}</span>{" "}
+                <span className="text-sky-gradient">{profile.firstName}</span>{" "}
+                <span className="text-ink-gradient">{profile.lastName}</span>
               </p>
-              <p className="animate-rise mt-4 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary-deep sm:text-sm" style={{ animationDelay: "0.95s" }}>
+              <p
+                className="animate-rise mt-5 inline-flex items-center gap-3 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.16em] text-primary-deep min-[380px]:tracking-[0.22em] sm:text-sm"
+                style={{ animationDelay: "0.95s" }}
+              >
+                <span aria-hidden="true" className="bg-sky-gradient h-px w-8 max-[359px]:hidden sm:w-12" />
                 {profile.role}
+                <span aria-hidden="true" className="bg-sky-gradient h-px w-8 max-[359px]:hidden sm:w-12 lg:hidden" />
               </p>
-              <p className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg" style={{ animationDelay: "1.1s" }}>
+              <p
+                className="animate-rise mt-6 max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground sm:text-lg"
+                style={{ animationDelay: "1.1s" }}
+              >
                 I design and build fast, clean and modern websites that feel as good on a phone
                 as they do on a big screen. I'm looking for a role where I can contribute to a
                 team, keep learning and grow as a developer.
               </p>
-              <p className="animate-rise mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-foreground" style={{ animationDelay: "1.25s" }}>
-                <span aria-hidden="true" className="animate-ring size-2.5 rounded-full bg-primary" />
-                Open to job opportunities
-              </p>
+
+              <ul
+                aria-label="Tools I work with"
+                className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start"
+              >
+                {introSkills.map((skill, i) => (
+                  <li
+                    key={skill}
+                    className="animate-rise rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground transition duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary-deep sm:text-sm"
+                    style={{ animationDelay: `${1.2 + i * 0.07}s` }}
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
 
               <div
-                className="animate-rise mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
-                style={{ animationDelay: "1.4s" }}
+                className="animate-rise mt-8 grid w-full max-w-md gap-3 min-[460px]:grid-cols-2 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center lg:justify-start"
+                style={{ animationDelay: "1.5s" }}
               >
                 <a
                   href="#contact"
-                  className="shine bg-sky-gradient shadow-sky inline-flex h-12 items-center gap-2 rounded-full px-7 font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-1"
+                  className="shine bg-sky-gradient shadow-sky group inline-flex h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full pl-7 pr-2 font-display font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep"
                 >
-                  Contact me <ArrowUpRight className="size-4" />
+                  Contact me
+                  <span className="grid size-10 place-items-center rounded-full bg-background text-primary-deep transition-transform duration-300 group-hover:rotate-45">
+                    <ArrowUpRight className="size-5" />
+                  </span>
                 </a>
                 <a
                   href="#work"
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-background px-7 font-semibold text-foreground transition duration-300 hover:-translate-y-1 hover:border-primary hover:text-primary-deep"
+                  className="btn-outline group inline-flex h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full pl-7 pr-2 font-display font-semibold text-foreground transition duration-300 hover:-translate-y-1 hover:text-primary-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep"
                 >
-                  See my work <ArrowDown className="size-4" />
+                  See my work
+                  <span className="grid size-10 place-items-center rounded-full border border-border text-primary-deep transition duration-300 group-hover:border-primary">
+                    <ArrowDown className="size-5 transition-transform duration-300 group-hover:translate-y-0.5" />
+                  </span>
                 </a>
               </div>
+
+              <p
+                className="animate-rise mt-7 inline-flex items-center gap-2.5 text-sm font-semibold text-foreground"
+                style={{ animationDelay: "1.65s" }}
+              >
+                <span aria-hidden="true" className="animate-ring size-2.5 rounded-full bg-primary" />
+                Open to job opportunities
+              </p>
             </div>
           </div>
+
+          <a
+            href="#about"
+            aria-label="Scroll to About me"
+            className="animate-rise group mt-14 hidden flex-col items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-300 hover:text-primary-deep lg:flex"
+            style={{ animationDelay: "1.9s" }}
+          >
+            Scroll
+            <span className="flex h-9 w-5 justify-center rounded-full border border-border pt-1.5 transition-colors duration-300 group-hover:border-primary">
+              <span className="animate-scroll-dot bg-sky-gradient h-1.5 w-1 rounded-full" />
+            </span>
+          </a>
         </section>
 
         {/* About */}
@@ -183,12 +241,19 @@ function Index() {
               <Link
                 to="/about"
                 viewTransition
-                className="btn-premium group mt-10 inline-flex h-16 items-center gap-5 rounded-full pl-9 pr-2.5 font-display text-base font-semibold tracking-wide text-foreground transition duration-500 hover:-translate-y-1 hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep sm:text-lg"
+                className="group mt-10 inline-flex items-center gap-4 rounded-full font-display text-lg font-semibold tracking-wide text-foreground transition-colors duration-300 hover:text-primary-deep focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary-deep sm:text-xl"
               >
-                <span className="relative z-10">View about me</span>
-                <span className="bg-sky-gradient shadow-sky relative z-10 grid size-11 place-items-center rounded-full text-primary-foreground transition-transform duration-500 group-hover:rotate-[-45deg] group-hover:scale-110">
-                  <ArrowRight className="size-5" />
+                <span className="relative pb-1.5">
+                  View about me
+                  <span
+                    aria-hidden="true"
+                    className="bg-sky-gradient absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-[0.35] rounded-full transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  />
                 </span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-6 text-primary transition-transform duration-500 ease-out group-hover:translate-x-2"
+                />
               </Link>
             </Reveal>
           </div>
