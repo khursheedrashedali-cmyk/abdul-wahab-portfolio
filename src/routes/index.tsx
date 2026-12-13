@@ -151,14 +151,14 @@ function Index() {
             <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
               <p className="flex items-center gap-4 sm:gap-5">
                 <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
-                <span className="font-signature text-6xl leading-none text-primary-deep sm:text-7xl">
+                <span className="font-signature text-6xl leading-none text-primary sm:text-7xl">
                   About me
                 </span>
                 <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
               </p>
               <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
                 <span className="text-ink-gradient">Curious by nature,</span>{" "}
-                <span className="relative inline-block pb-[0.12em] text-primary-deep">
+                <span className="relative inline-block pb-[0.12em] text-primary">
                   developer
                   <svg
                     aria-hidden="true"
@@ -182,10 +182,11 @@ function Index() {
               </p>
               <Link
                 to="/about"
-                className="group shine bg-sky-gradient shadow-sky mt-9 inline-flex h-14 items-center gap-4 rounded-full pl-8 pr-2 font-display font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep"
+                viewTransition
+                className="btn-premium group mt-10 inline-flex h-16 items-center gap-5 rounded-full pl-9 pr-2.5 font-display text-base font-semibold tracking-wide text-foreground transition duration-500 hover:-translate-y-1 hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep sm:text-lg"
               >
-                View about me
-                <span className="grid size-10 place-items-center rounded-full bg-background text-primary-deep transition-transform duration-300 group-hover:translate-x-1">
+                <span className="relative z-10">View about me</span>
+                <span className="bg-sky-gradient shadow-sky relative z-10 grid size-11 place-items-center rounded-full text-primary-foreground transition-transform duration-500 group-hover:rotate-[-45deg] group-hover:scale-110">
                   <ArrowRight className="size-5" />
                 </span>
               </Link>

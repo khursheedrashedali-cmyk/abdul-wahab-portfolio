@@ -31,10 +31,11 @@ use the editor.
 
 ## Project rules
 - Orbiting, contact-section and footer contact badges share logo SVGs from the social-icons module; this keeps their brand artwork identical. The header shows no contact icons (owner removed them).
-- Contact badges circle the stationary logo on one shared ring in `LogoOrbit` (`place()`): same radius and speed, a quarter turn apart, at one constant size. Why: the owner wants badges that never grow or shrink, never overlap each other and never touch the logo.
+- Contact badges circle the stationary logo on one shared ring in `LogoOrbit` (`place()`): same radius and speed, evenly spaced, at one constant size. Why: the owner wants badges that never grow or shrink, never overlap each other and never touch the logo.
 - Personal details (name, role, contact links) live in `src/lib/profile.ts`; components read from it. Why: one place to update when the owner sends real details.
 - The two-tone name with signature is `BrandName` (`src/components/brand-name.tsx`), sized by the parent's font-size. Why: header, intro and footer must stay identical.
 - Colors, gradients, shadows and animations are tokens/utilities in `src/styles.css`; no hard-coded color classes in components.
 - Any video or large media is a CDN asset (`*.asset.json` pointer); the binary never goes in the repo. Why: large binaries block commits.
 - The intro section is logo (`LogoOrbit`) left and text right on desktop, stacked on mobile, on the plain page background. Why: the owner rejected a moving backdrop behind the intro.
+- Links between the home and About pages carry `viewTransition`; the page fade is the `::view-transition-*(root)` rules in `src/styles.css`, with the header pinned by `site-header-pin`. Why: the owner wants About to open with a transition; hash links stay plain so same-page jumps do not flash.
 - The header and `SiteFooter` are shared by every page; header/CTA links to home sections use `<Link to="/" hash="…">`, not `href="#…"`. Why: anchors must work from the About page too.

@@ -67,6 +67,7 @@ function About() {
         <section className="mx-auto flex max-w-5xl flex-col items-center pb-16 pt-32 text-center sm:pb-24 sm:pt-40">
           <Link
             to="/"
+            viewTransition
             className="animate-rise group inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-300 hover:text-primary-deep"
           >
             <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
@@ -74,7 +75,7 @@ function About() {
           </Link>
           <p className="animate-rise mt-10 flex items-center gap-4 sm:gap-5" style={{ animationDelay: "0.15s" }}>
             <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
-            <span className="font-signature text-6xl leading-none text-primary-deep sm:text-7xl">About me</span>
+            <span className="font-signature text-6xl leading-none text-primary sm:text-7xl">About me</span>
             <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
           </p>
           <h1
@@ -190,6 +191,7 @@ function About() {
               </Link>
               <Link
                 to="/"
+                viewTransition
                 className="inline-flex h-14 items-center gap-2 rounded-full border border-border bg-background px-8 font-display font-semibold text-foreground transition duration-300 hover:-translate-y-1 hover:border-primary hover:text-primary-deep"
               >
                 <ArrowLeft className="size-4" /> Back to home

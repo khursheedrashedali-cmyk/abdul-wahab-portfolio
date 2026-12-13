@@ -4,7 +4,7 @@ import { BrandName } from "@/components/brand-name";
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="site-header-pin fixed inset-x-0 top-0 z-50">
       <div aria-hidden="true" className="nav-veil pointer-events-none absolute inset-x-0 top-0 -z-10" />
       <nav
         aria-label="Main"

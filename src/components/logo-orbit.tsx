@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 import logo from "@/assets/wahab-logo.png.asset.json";
 import { profile } from "@/lib/profile";
-import { GithubIcon, GmailIcon, LinkedinIcon, WhatsappIcon } from "@/components/social-icons";
+import { GithubIcon, GmailIcon, GoogleCloudIcon, LinkedinIcon, MicrosoftIcon, WhatsappIcon } from "@/components/social-icons";
 
 /**
- * Every badge rides the same ring at the same speed, a quarter turn apart, so badges
+ * Every badge rides the same ring at the same speed, evenly spaced, so badges
  * never meet each other and never reach the logo. Lengths are in % of the stage width (cqw).
  */
 const RING_RADIUS = 37;
@@ -22,14 +22,14 @@ const badges: { label: string; href?: string; shape: string; phase: number; Icon
     label: "WhatsApp",
     href: profile.whatsapp,
     shape: "rounded-[38%]",
-    phase: 290,
+    phase: 260,
     Icon: () => <WhatsappIcon className="size-full text-[var(--brand-whatsapp)]" />,
   },
   {
     label: "LinkedIn",
     href: profile.linkedin,
     shape: "rounded-[30%]",
-    phase: 110,
+    phase: 140,
     Icon: () => <LinkedinIcon className="size-full text-[var(--brand-linkedin)]" />,
   },
   {
@@ -38,6 +38,20 @@ const badges: { label: string; href?: string; shape: string; phase: number; Icon
     shape: "rounded-[26%]",
     phase: 20,
     Icon: () => <GithubIcon className="size-full text-foreground" />,
+  },
+  {
+    // Shown only, like GitHub: the owner has no Microsoft address to link yet.
+    label: "Microsoft",
+    shape: "rounded-[26%]",
+    phase: 80,
+    Icon: () => <MicrosoftIcon className="size-full" />,
+  },
+  {
+    // Shown only, like GitHub: the owner has no Google Cloud address to link yet.
+    label: "Google Cloud",
+    shape: "rounded-[26%]",
+    phase: 320,
+    Icon: () => <GoogleCloudIcon className="size-full" />,
   },
 ];
 

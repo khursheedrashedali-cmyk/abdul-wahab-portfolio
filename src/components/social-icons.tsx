@@ -30,6 +30,45 @@ export function GithubIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Microsoft's four-square mark. */
+export function MicrosoftIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" {...props}>
+      <rect x="5" y="5" width="18" height="18" fill="var(--brand-ms-red)" />
+      <rect x="25" y="5" width="18" height="18" fill="var(--brand-ms-green)" />
+      <rect x="5" y="25" width="18" height="18" fill="var(--brand-ms-blue)" />
+      <rect x="25" y="25" width="18" height="18" fill="var(--brand-ms-yellow)" />
+    </svg>
+  );
+}
+
+/** Google Cloud's four-colour cloud outline: one cloud path drawn in four coloured stretches. */
+export function GoogleCloudIcon(props: SVGProps<SVGSVGElement>) {
+  const cloud = "M15 37a9 9 0 0 1-1.5-17.9A12 12 0 0 1 36.5 18a10 10 0 0 1-1.5 19Z";
+  const stretches = [
+    { color: "var(--brand-g-yellow)", from: 0, length: 26 },
+    { color: "var(--brand-g-red)", from: 26, length: 28 },
+    { color: "var(--brand-g-blue)", from: 54, length: 28 },
+    { color: "var(--brand-g-green)", from: 82, length: 18 },
+  ];
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" {...props}>
+      {stretches.map(({ color, from, length }) => (
+        <path
+          key={color}
+          d={cloud}
+          pathLength={100}
+          stroke={color}
+          strokeWidth="6.5"
+          strokeLinejoin="round"
+          strokeDasharray={`${length} 100`}
+          strokeDashoffset={-from}
+        />
+      ))}
+    </svg>
+  );
+}
+
 export function WhatsappIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
