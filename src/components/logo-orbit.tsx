@@ -3,57 +3,55 @@ import logo from "@/assets/wahab-logo.png.asset.json";
 import { profile } from "@/lib/profile";
 import { GithubIcon, GmailIcon, LinkedinIcon, WhatsappIcon } from "@/components/social-icons";
 
-/** One tilted orbit per badge. Lengths are in % of the stage width (cqw). */
-type Orbit = { radius: number; tilt: number; turn: number; phase: number; period: number };
+/**
+ * Every badge rides the same ring at the same speed, a quarter turn apart, so badges
+ * never meet each other and never reach the logo. Lengths are in % of the stage width (cqw).
+ */
+const RING_RADIUS = 37;
+const RING_PERIOD = 28;
 
-const badges: { label: string; href?: string; shape: string; orbit: Orbit; Icon: () => React.JSX.Element }[] = [
+const badges: { label: string; href?: string; shape: string; phase: number; Icon: () => React.JSX.Element }[] = [
   {
     label: "Email",
     href: `mailto:${profile.email}`,
     shape: "rounded-full",
-    orbit: { radius: 35, tilt: 62, turn: -28, phase: 205, period: 26 },
+    phase: 200,
     Icon: () => <GmailIcon className="size-full" />,
   },
   {
     label: "WhatsApp",
     href: profile.whatsapp,
     shape: "rounded-[38%]",
-    orbit: { radius: 37, tilt: 58, turn: 34, phase: 330, period: 30 },
+    phase: 290,
     Icon: () => <WhatsappIcon className="size-full text-[var(--brand-whatsapp)]" />,
   },
   {
     label: "LinkedIn",
     href: profile.linkedin,
     shape: "rounded-[30%]",
-    orbit: { radius: 34, tilt: 66, turn: 82, phase: 95, period: 28 },
+    phase: 110,
     Icon: () => <LinkedinIcon className="size-full text-[var(--brand-linkedin)]" />,
   },
   {
     // Shown only; not a link until the owner sends his GitHub address.
     label: "GitHub",
     shape: "rounded-[26%]",
-    orbit: { radius: 36, tilt: 60, turn: -75, phase: 20, period: 32 },
+    phase: 20,
     Icon: () => <GithubIcon className="size-full text-foreground" />,
   },
 ];
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
-/** Where a badge sits `seconds` into its orbit: same size all the way round, in front of the logo or hidden behind it. */
-function place({ radius, tilt, turn, phase, period }: Orbit, seconds: number) {
-  const angle = rad(phase) + (seconds / period) * Math.PI * 2;
-  const along = radius * Math.cos(angle);
-  const across = radius * Math.sin(angle) * Math.cos(rad(tilt));
-  const depth = Math.sin(angle) * Math.sin(rad(tilt));
-  const x = along * Math.cos(rad(turn)) - across * Math.sin(rad(turn));
-  const y = along * Math.sin(rad(turn)) + across * Math.cos(rad(turn));
-  return {
-    transform: `translate(-50%, -50%) translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqw)`,
-    zIndex: depth >= 0 ? 30 : 10,
-  };
+/** Where a badge sits `seconds` into its lap of the shared ring: same size all the way round. */
+function place(phase: number, seconds: number) {
+  const angle = rad(phase) + (seconds / RING_PERIOD) * Math.PI * 2;
+  const x = RING_RADIUS * Math.cos(angle);
+  const y = RING_RADIUS * Math.sin(angle);
+  return { transform: `translate(-50%, -50%) translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqw)` };
 }
 
-/** The logo stands still while the contact badges circle it on tilted orbits, passing in front and behind. */
+/** The logo stands still while the contact badges circle it on one ring, clear of the logo and of each other. */
 export function LogoOrbit() {
   const refs = useRef<(HTMLElement | null)[]>([]);
   const paused = useRef(false);
@@ -69,9 +67,7 @@ export function LogoOrbit() {
       badges.forEach((badge, i) => {
         const el = refs.current[i];
         if (!el) return;
-        const { transform, zIndex } = place(badge.orbit, seconds);
-        el.style.transform = transform;
-        el.style.zIndex = String(zIndex);
+        el.style.transform = place(badge.phase, seconds).transform;
       });
       frame = requestAnimationFrame(tick);
     };
@@ -105,13 +101,13 @@ export function LogoOrbit() {
           className="size-[66%] rounded-full object-cover"
         />
       </div>
-      {badges.map(({ label, href, shape, orbit, Icon }, i) => {
+      {badges.map(({ label, href, shape, phase, Icon }, i) => {
         const shared = {
           ref: (el: HTMLElement | null) => {
             refs.current[i] = el;
           },
-          className: `contact-badge-shadow absolute left-1/2 top-1/2 grid size-[19%] place-items-center bg-card p-[4.5%] will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${shape}`,
-          style: place(orbit, 0),
+          className: `contact-badge-shadow absolute left-1/2 top-1/2 z-30 grid size-[19%] place-items-center bg-card p-[4.5%] will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${shape}`,
+          style: place(phase, 0),
         };
         return href ? (
           <a
