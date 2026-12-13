@@ -36,6 +36,6 @@ use the editor.
 - The two-tone name with signature is `BrandName` (`src/components/brand-name.tsx`), sized by the parent's font-size. Why: header, intro and footer must stay identical.
 - Colors, gradients, shadows and animations are tokens/utilities in `src/styles.css`; no hard-coded color classes in components.
 - Any video or large media is a CDN asset (`*.asset.json` pointer); the binary never goes in the repo. Why: large binaries block commits.
-- The intro section is logo (`LogoOrbit`) left and text right on desktop, stacked on mobile, on the plain page background. Why: the owner rejected a moving backdrop behind the intro.
+- The intro section is logo (`LogoOrbit`) left and text right on desktop, stacked on mobile, on the plain page background. The intro text and the "How I work" section after it use no card or panel. Why: the owner rejected a moving backdrop behind the intro and a boxed intro.
 - Links between the home and About pages carry `viewTransition`; the page fade is the `::view-transition-*(root)` rules in `src/styles.css`, with the header pinned by `site-header-pin`. Why: the owner wants About to open with a transition; hash links stay plain so same-page jumps do not flash.
 - The header and `SiteFooter` are shared by every page; header/CTA links to home sections use `<Link to="/" hash="…">`, not `href="#…"`. Why: anchors must work from the About page too.

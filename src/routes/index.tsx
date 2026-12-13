@@ -51,6 +51,23 @@ const services = [
   },
 ];
 
+const values = ["Clean design", "Fast pages", "Mobile first", "Smooth motion", "Tidy code", "Built with care"];
+
+const steps = [
+  {
+    title: "Understand",
+    text: "I start by listening, so I know what the website is for and who will use it.",
+  },
+  {
+    title: "Design",
+    text: "I shape a clean, simple layout that looks right on a phone first, then on big screens.",
+  },
+  {
+    title: "Build",
+    text: "I turn the design into a fast, smooth website and polish every small detail.",
+  },
+];
+
 const projects = [
   {
     name: "Lumen Studio",
@@ -105,47 +122,42 @@ function Index() {
                   </svg>
                 </span>
               </h1>
-              <div className="intro-card animate-card-in relative w-full max-w-xl overflow-hidden rounded-[2rem] px-5 py-8 min-[380px]:px-6 sm:px-10 sm:py-10">
-                <div className="relative flex flex-col items-center lg:items-start">
+              <div className="flex w-full max-w-xl flex-col items-center lg:items-start">
                   <p
-                    className="animate-rise inline-flex items-center gap-2 rounded-full border border-border bg-background py-1.5 pl-2 pr-4 text-sm font-semibold text-muted-foreground"
-                    style={{ animationDelay: "1s" }}
+                    className="animate-rise inline-flex items-center gap-3 font-signature text-[2.6rem] leading-none text-primary sm:text-6xl"
+                    style={{ animationDelay: "0.7s" }}
                   >
-                    <span className="bg-sky-gradient grid size-7 place-items-center rounded-full text-primary-foreground">
-                      <Hand aria-hidden="true" className="animate-wave size-4" />
-                    </span>
+                    <Hand aria-hidden="true" className="animate-wave size-7 text-primary-deep sm:size-9" />
                     Hello, I'm
                   </p>
                   <p
-                    className="animate-rise mt-5 whitespace-nowrap font-display text-[clamp(1.4rem,7.6vw,2.5rem)] font-extrabold leading-[1.05] tracking-tight sm:text-[2.75rem] lg:text-[2.4rem] xl:text-[2.75rem]"
-                    style={{ animationDelay: "1.12s" }}
+                    className="animate-blur-in mt-3 whitespace-nowrap font-display text-[clamp(1.5rem,8.2vw,2.75rem)] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[2.6rem] xl:text-5xl"
+                    style={{ animationDelay: "0.85s" }}
                   >
                     <span className="text-ink-gradient">{profile.signature}</span>{" "}
                     <span className="text-sky-gradient">{profile.firstName}</span>{" "}
                     <span className="text-ink-gradient">{profile.lastName}</span>
                   </p>
                   <p
-                    className="animate-rise mt-4 inline-flex items-center gap-3 whitespace-nowrap text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-primary-deep min-[380px]:text-xs min-[380px]:tracking-[0.22em] sm:text-sm"
-                    style={{ animationDelay: "1.24s" }}
+                    className="animate-rise mt-5 inline-flex items-center gap-3 whitespace-nowrap text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-primary-deep min-[380px]:text-xs min-[380px]:tracking-[0.22em] sm:text-sm"
+                    style={{ animationDelay: "1s" }}
                   >
                     <span aria-hidden="true" className="bg-sky-gradient h-px w-8 max-[379px]:hidden sm:w-12" />
                     {profile.role}
                     <span aria-hidden="true" className="bg-sky-gradient h-px w-8 max-[379px]:hidden sm:w-12 lg:hidden" />
                   </p>
                   <p
-                    className="animate-rise mt-6 text-[0.95rem] leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed"
-                    style={{ animationDelay: "1.36s" }}
+                    className="animate-rise mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed"
+                    style={{ animationDelay: "1.12s" }}
                   >
                     I design and build fast, clean and modern websites that feel as good on a phone
                     as they do on a big screen. I'm looking for a role where I can contribute to a
                     team, keep learning and grow as a developer.
                   </p>
 
-                  <span aria-hidden="true" className="animate-draw mt-7 block h-px w-full origin-left bg-border lg:origin-left" style={{ animationDelay: "1.5s" }} />
-
                   <div
-                    className="animate-rise mt-6 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-5 lg:justify-start"
-                    style={{ animationDelay: "1.6s" }}
+                    className="animate-rise mt-9 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-5 lg:justify-start"
+                    style={{ animationDelay: "1.26s" }}
                   >
                     <div className="flex items-center gap-2 min-[380px]:gap-2.5">
                       <a href="#contact" className="btn-quiet group inline-flex h-11 items-center gap-2.5 whitespace-nowrap rounded-full pl-4 pr-1.5 text-[0.82rem] font-semibold text-foreground transition duration-300 hover:-translate-y-0.5 hover:text-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep min-[380px]:pl-5 min-[380px]:text-sm">
@@ -166,14 +178,13 @@ function Index() {
                       Open to job opportunities
                     </p>
                   </div>
-                </div>
               </div>
             </div>
           </div>
 
           <a
-            href="#about"
-            aria-label="Scroll to About me"
+            href="#approach"
+            aria-label="Scroll down"
             className="animate-rise group mt-14 hidden flex-col items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-muted-foreground transition-colors duration-300 hover:text-primary-deep lg:flex"
             style={{ animationDelay: "1.9s" }}
           >
@@ -182,6 +193,50 @@ function Index() {
               <span className="animate-scroll-dot bg-sky-gradient h-1.5 w-1 rounded-full" />
             </span>
           </a>
+        </section>
+
+        {/* How I work */}
+        <section id="approach" className="scroll-mt-28 py-16 sm:py-24">
+          <div aria-hidden="true" className="fade-x-mask overflow-hidden border-y border-border py-5 sm:py-6">
+            <div className="animate-marquee flex w-max">
+              {[0, 1].map((copy) => (
+                <ul key={copy} className="flex shrink-0 items-center">
+                  {values.map((word) => (
+                    <li key={word} className="flex items-center whitespace-nowrap font-display text-xl font-bold tracking-tight text-foreground sm:text-3xl">
+                      <span className="px-5 sm:px-8">{word}</span>
+                      <Sparkles className="size-4 text-primary sm:size-5" />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+
+          <div className="mx-auto mt-16 max-w-6xl px-5 sm:mt-20">
+            <Reveal className="flex flex-col items-center text-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">
+                How I work
+              </p>
+              <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">
+                <span className="text-ink-gradient">From a simple idea to a</span>{" "}
+                <span className="text-sky-gradient">finished website.</span>
+              </h2>
+            </Reveal>
+            <ol className="mt-12 grid divide-y divide-border sm:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0">
+              {steps.map((step, i) => (
+                <li key={step.title} className="group py-9 first:pt-0 last:pb-0 md:px-10 md:py-0 md:first:pl-0 md:last:pr-0">
+                  <Reveal delay={i * 140} className="flex flex-col items-center text-center md:items-start md:text-left">
+                    <span className="text-sky-gradient font-display text-6xl font-extrabold leading-none tracking-tight transition-transform duration-500 ease-out group-hover:-translate-y-1.5 sm:text-7xl">
+                      0{i + 1}
+                    </span>
+                    <span aria-hidden="true" className="bg-sky-gradient mt-5 h-0.5 w-10 rounded-full transition-all duration-500 ease-out group-hover:w-20" />
+                    <h3 className="mt-5 font-display text-xl font-bold sm:text-2xl">{step.title}</h3>
+                    <p className="mt-2 max-w-xs text-muted-foreground">{step.text}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* About */}

@@ -296,11 +296,6 @@ body {
   }
 }
 
-/* Intro panel: exactly the page colour, set apart only by a hairline edge. */
-@utility intro-card {
-  border: 1px solid var(--border);
-  background-color: var(--background);
-}
 /* Small page-coloured button: hairline edge and a soft lift, no fill. */
 @utility btn-quiet {
   border: 1px solid var(--border);
@@ -310,27 +305,18 @@ body {
     border-color: var(--primary);
   }
 }
-/* The intro panel opens out from its top-left corner as it sharpens and settles. */
-@utility animate-card-in {
-  animation: card-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s both;
+/* A row of words that slides sideways for ever; its content is written twice so the loop is seamless. */
+@utility animate-marquee {
+  animation: marquee 32s linear infinite;
 }
-@keyframes card-in {
-  from {
-    opacity: 0;
-    filter: blur(14px);
-    transform: translateY(46px) scale(0.94);
-    clip-path: inset(0 100% 100% 0 round 2rem);
-  }
-  60% {
-    opacity: 1;
-    filter: blur(0);
-  }
+@keyframes marquee {
   to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0) scale(1);
-    clip-path: inset(-80px -80px -80px -80px round 2rem);
+    transform: translateX(-50%);
   }
+}
+/* Fades a strip out at its left and right ends. */
+@utility fade-x-mask {
+  mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent);
 }
 @utility animate-wave {
   transform-origin: 70% 80%;
