@@ -121,6 +121,9 @@
   --gradient-soft: linear-gradient(180deg, var(--surface-sky), var(--background));
   --shadow-sky: 0 18px 40px -24px color-mix(in oklab, var(--primary-deep) 40%, transparent);
   --shadow-soft: 0 10px 28px -20px color-mix(in oklab, var(--foreground) 30%, transparent);
+  --shadow-float:
+    0 50px 70px -42px color-mix(in oklab, var(--foreground) 60%, transparent),
+    0 20px 32px -24px color-mix(in oklab, var(--foreground) 35%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -303,6 +306,62 @@ body {
   box-shadow: 0 10px 22px -16px color-mix(in oklab, var(--foreground) 45%, transparent);
   &:hover {
     border-color: var(--primary);
+  }
+}
+/* Website pictures: no frame, just the picture floating over the page. */
+@utility shot-float {
+  box-shadow: var(--shadow-float);
+  backface-visibility: hidden;
+}
+/*
+ * Home page stage for three website pictures. --shot-w is the middle picture's width, so the
+ * arrangement is the same on a phone and on a desktop; --scroll (-1 to 1) is set while scrolling.
+ */
+@utility showcase-stage {
+  --shot-w: min(70vw, 720px);
+  --scroll: 0;
+  perspective: calc(var(--shot-w) * 1.9);
+  height: calc(var(--shot-w) * 0.86);
+}
+@utility showcase-center {
+  top: 50%;
+  left: 50%;
+  width: var(--shot-w);
+  will-change: transform;
+  transform: translate3d(-50%, calc(-50% + var(--scroll) * -12%), 0);
+}
+@utility showcase-left {
+  top: 50%;
+  left: 0;
+  width: calc(var(--shot-w) * 0.8);
+  will-change: transform;
+  transform: translate3d(-50%, calc(-42% + var(--scroll) * -36%), 0)
+    rotateY(calc(34deg - var(--scroll) * 10deg));
+}
+@utility showcase-right {
+  top: 50%;
+  right: 0;
+  width: calc(var(--shot-w) * 0.8);
+  will-change: transform;
+  transform: translate3d(50%, calc(-42% + var(--scroll) * -36%), 0)
+    rotateY(calc(-34deg + var(--scroll) * 10deg));
+}
+/* Projects page: a picture turned slightly in 3D that faces forward under the pointer. */
+@utility tilt-stage {
+  perspective: 1400px;
+}
+@utility tilt-left {
+  transform: rotateY(13deg) rotateX(3deg);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  &:hover {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+}
+@utility tilt-right {
+  transform: rotateY(-13deg) rotateX(3deg);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  &:hover {
+    transform: rotateY(0deg) rotateX(0deg);
   }
 }
 /* A row of words that slides sideways for ever; its content is written twice so the loop is seamless. */

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Gauge, Hand, Mail, Smartphone, Sparkles } from "lucide-react";
 import { BrandName } from "@/components/brand-name";
 import { LogoOrbit } from "@/components/logo-orbit";
+import { ProjectShowcase } from "@/components/project-showcase";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -65,24 +66,6 @@ const steps = [
   {
     title: "Build",
     text: "I turn the design into a fast, smooth website and polish every small detail.",
-  },
-];
-
-const projects = [
-  {
-    name: "Lumen Studio",
-    kind: "Agency website",
-    text: "A bright, animated site for a creative studio with a simple enquiry flow.",
-  },
-  {
-    name: "Kart",
-    kind: "Online store",
-    text: "A quick, easy-to-browse shop with a clean product page and cart.",
-  },
-  {
-    name: "Pulse",
-    kind: "Dashboard",
-    text: "A clear dashboard that turns busy numbers into simple charts.",
   },
 ];
 
@@ -323,47 +306,50 @@ function Index() {
         </section>
 
         {/* Work */}
-        <section id="work" className="scroll-mt-28 px-5 py-20 sm:py-28">
-          <div className="mx-auto max-w-6xl">
-            <Reveal className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">
-                Selected work
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
-                A few recent projects.
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {projects.map((project, i) => (
-                <Reveal key={project.name} delay={i * 120} className="h-full">
-                  <article className="group shadow-soft h-full overflow-hidden rounded-3xl border border-border bg-card transition duration-300 hover:-translate-y-2 hover:shadow-sky">
-                    <div
-                      aria-hidden="true"
-                      className="relative h-48 overflow-hidden border-b border-border bg-muted"
-                    >
-                      <div className="absolute -right-8 -top-8 size-36 rounded-full bg-primary-glow/50 transition-transform duration-700 group-hover:scale-150" />
-                      <div className="absolute inset-x-6 bottom-0 h-32 translate-y-4 shadow-soft rounded-t-2xl border border-border bg-background p-4 transition-transform duration-500 group-hover:translate-y-0">
-                        <div className="h-2.5 w-1/3 rounded-full bg-primary-glow" />
-                        <div className="mt-3 h-2 w-4/5 rounded-full bg-secondary" />
-                        <div className="mt-2 h-2 w-3/5 rounded-full bg-secondary" />
-                        <div className="mt-4 flex gap-2">
-                          <div className="h-8 flex-1 rounded-lg bg-secondary" />
-                          <div className="h-8 flex-1 rounded-lg bg-primary-glow/70" />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-7">
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-deep">
-                        {project.kind}
-                      </p>
-                      <h3 className="mt-2 font-display text-xl font-bold">{project.name}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground">{project.text}</p>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+        <section id="work" className="scroll-mt-28 py-20 sm:py-28">
+          <Reveal className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
+            <p className="flex items-center gap-4 sm:gap-5">
+              <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
+              <span className="font-signature text-6xl leading-none text-primary sm:text-7xl">
+                My Projects
+              </span>
+              <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
+            </p>
+            <h2 className="mt-5 font-display text-5xl font-extrabold leading-none tracking-tight sm:text-7xl">
+              <span className="relative inline-block pb-[0.14em]">
+                <span className="text-ink-gradient">Websites</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 300 14"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  className="absolute inset-x-0 bottom-0 h-[0.13em] w-full text-primary"
+                >
+                  <path d="M3 9C70 2 190 1 297 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+            </h2>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl sm:leading-relaxed">
+              Six live websites, designed and built by me. Here are three of them.
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-12 sm:mt-16">
+            <ProjectShowcase />
+          </Reveal>
+
+          <Reveal className="mt-12 flex justify-center px-5 sm:mt-16">
+            <Link
+              to="/projects"
+              viewTransition
+              className="btn-quiet group inline-flex h-14 items-center gap-4 whitespace-nowrap rounded-full pl-7 pr-2 font-display text-base font-semibold tracking-wide text-foreground transition duration-300 hover:-translate-y-1 hover:text-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep sm:text-lg"
+            >
+              Enter all projects
+              <span className="bg-sky-gradient grid size-10 place-items-center rounded-full text-primary-foreground">
+                <ArrowRight aria-hidden="true" className="size-5 transition-transform duration-500 ease-out group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </Reveal>
         </section>
 
         {/* Contact */}
